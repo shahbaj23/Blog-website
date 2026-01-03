@@ -54,11 +54,11 @@ useEffect(() => {
         {visibleBlog.map((blog, id) => {
           const blogDate = blog.createdAt ? new Date(blog.createdAt) : null;
           return (
-            <>
+            <div key={blog.id}>
               <Link
                 to={`/blog/${blog.id}`}
-                key={blog.id}
-                className={`p-2 hover:shadow-md transition ${
+                // key={blog.id}
+                className={`${
                   isLight ? "bg-[#15181e] text-white" : "bg-white text-black"
                 }`}
               >
@@ -108,9 +108,9 @@ useEffect(() => {
                 </div>
               </Link>
               <hr
-                className={` ${isLight ? " text-gray-700" : "text-[#d4d4d4]"}`}
+                className={`my-2 ${isLight ? " text-gray-700" : "text-[#d4d4d4]"}`}
               />
-            </>
+            </div>
           );
         })}
       </div>
