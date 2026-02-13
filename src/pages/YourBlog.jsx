@@ -17,7 +17,7 @@ export default function YourBlog() {
 
   if (!user || !user.isAuthor) {
     return (
-      <p className="text-center mt-20 text-lg font-semibold">
+      <p className={`text-center py-20 text-lg font-semibold ${isLight ? "bg-[#15181e] text-white" : "bg-white text-black"}`}>
         Only authors can access this page
       </p>
     );

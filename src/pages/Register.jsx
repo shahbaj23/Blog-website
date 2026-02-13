@@ -92,7 +92,7 @@ export default function Register() {
           </div>
           <button
             type="submit"
-            className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition"
+            className="w-full bg-teal-600 text-white cursor-pointer py-2 rounded-lg hover:bg-teal-700 transition"
           >
             Sign Up
           </button>

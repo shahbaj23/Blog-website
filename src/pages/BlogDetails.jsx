@@ -19,7 +19,7 @@ export default function BlogDetails() {
   const blog = savedBlog.find((b) => b.id === Number(id));
 
   const authorUser = users.find(
-    (u) => u.isAuthor && u.email === blog.authorEmail
+    (u) => u.isAuthor && u.email === blog.authorEmail,
   );
 
   const blogDate = blog.createdAt ? new Date(blog.createdAt) : null;
@@ -104,7 +104,7 @@ export default function BlogDetails() {
 
             {blog.isFeatured && (
               <span className="px-2 py-1 text-xs rounded-full bg-green-600 text-white">
-                Featured
+                Features
               </span>
             )}
 
@@ -116,13 +116,13 @@ export default function BlogDetails() {
           </div>
           <div className="my-6 border-t border-gray-700/40"></div>
 
-          <p
-            className={`text-lg leading-relaxed ${
-              isLight ? "text-gray-300" : "text-gray-700"
-            }`}
-          >
-            {blog.description}
-          </p>
+          <div className={`${isLight ? "text-gray-300" : "text-gray-700"}`}>
+            {blog.description.split("\n\n").map((para, index) => (
+              <p key={index} className="mb-5 text-lg leading-relaxed">
+                {para}
+              </p>
+            ))}
+          </div>
         </div>
         <Comments />
       </div>

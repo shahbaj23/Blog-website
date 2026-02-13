@@ -41,7 +41,7 @@ export default function Signin() {
   };
 
   return (
-    <div className={`h-screen flex items-center justify-center px-4 ${isLight ? "bg-[#15181e]" : "bg-gray-100"}`}>
+    <div className={`flex items-center justify-center py-20 px-4 ${isLight ? "bg-[#15181e]" : "bg-gray-100"}`}>
       <div className={`w-full max-w-md p-6 rounded-xl shadow-lg ${isLight ? "bg-[#24272ed5]" : "bg-white"}`}>
         <h2 className={`text-2xl font-semibold text-center mb-6  ${isLight ? "text-white" : "text-gray-800"}`}>
           Sign in to your account
@@ -75,7 +75,7 @@ export default function Signin() {
           </div>
           <button
             type="submit"
-            className="w-full bg-teal-600 text-white py-2 rounded-lg hover:bg-teal-700 transition"
+            className="w-full bg-teal-600 text-white py-2 cursor-pointer rounded-lg hover:bg-teal-700 transition"
           >
             Sign In
           </button>

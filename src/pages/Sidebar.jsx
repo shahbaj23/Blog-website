@@ -1,5 +1,4 @@
 import { useContext, useState } from "react";
-import { FaChevronRight } from "react-icons/fa";
 import { BlogContext } from "../context/blogs/BlogContext";
 import { ThemeContext } from "../context/theme/ThemeContext";
 
@@ -18,8 +17,6 @@ export default function Sidebar() {
     "Backend",
     "Interview Prep",
   ];
-
-  console.log(activeCategory);
 
   return (
     <>
@@ -68,7 +65,6 @@ export default function Sidebar() {
             </button>
           ))}
         </div>
-        {/* <FaChevronRight className="text-[#535353] text-3xl font-bold ml-2" /> */}
       </div>
     </>
   );

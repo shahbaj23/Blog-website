@@ -65,7 +65,7 @@ export default function FeaturesBlog() {
               </div>
 
               <button
-                className={`mt-auto text-sm font-medium py-2 rounded transition-colors duration-300 ${
+                className={`mt-auto text-sm font-medium py-2 cursor-pointer rounded transition-colors duration-300 ${
                   theme === "light"
                     ? "bg-[#d4d4d4] text-black"
                     : "bg-[#375c59] hover:bg-[#2c4a47] text-white"

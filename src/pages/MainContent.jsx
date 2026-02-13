@@ -43,7 +43,7 @@ useEffect(() => {
   return (
     <div className="py-10">
       <h1
-        className={`text-2xl font-bold mb-6 ${
+        className={`text-3xl font-bold mb-6 ${
           isLight ? "text-white" : "text-black"
         }`}
       >
@@ -65,7 +65,7 @@ useEffect(() => {
                 <div className="flex justify-between gap-6">
                   <div className="flex-1">
                     <h2
-                      className={`md:text-2xl text-[17px] font-bold mb-2 line-clamp-1 ${
+                      className={`md:text-[20px] text-[17px] font-bold mb-2 line-clamp-1 ${
                         isLight ? "text-white" : "text-gray-900 "
                       } `}
                     >

@@ -3,6 +3,7 @@ import { FaCamera } from "react-icons/fa";
 import { AuthContext } from "../context/auth/AuthContext";
 import { ThemeContext } from "../context/theme/ThemeContext";
 import { BlogContext } from "../context/blogs/BlogContext";
+import { toast } from "react-toastify";
 
 const tabs = ["Blogs", "Activity", "Setting"];
 
@@ -12,12 +13,17 @@ export default function Profile() {
   const { savedBlog } = useContext(BlogContext);
   const { theme } = useContext(ThemeContext);
 
+  const user = state.user;
+
   const isLight = theme === "light";
   const [bio, setBio] = useState(state.user?.bio || "");
 
   const handleUpdateImage = (e) => {
     const file = e.target.files[0];
-    if (!file) return;
+    if (!file || file.size > 200 * 1024) {
+    toast.error("Image must be under 200KB");
+    return;
+  }
 
     const reader = new FileReader();
     reader.onloadend = () => {
@@ -29,6 +35,11 @@ export default function Profile() {
   const handleSaveBio = () => {
     dispatch({ type: "UPDATE_BIO", payload: bio });
   };
+
+  const userBlogs = savedBlog.filter(
+    (blog) => blog.authorEmail === user.email
+  );
+
 
   return (
     <div className={`min-h-screen w-full ${isLight ? "bg-[#15181e]" : "bg-gray-100"}`}>
@@ -55,11 +66,11 @@ export default function Profile() {
           </div>
 
           <h2 className={`mt-4 text-lg sm:text-xl font-semibold ${isLight ? "text-white" : "text-black"}`}>
-            {state.user?.name || "Shahbaj"}
+            {state.user?.username}
           </h2>
 
           <p className={`text-xs sm:text-sm ${isLight ? "text-gray-200" : "text-gray-700"}`}>
-            {state.user?.email || "shahbaj@email.com"}
+            {state.user?.email}
           </p>
 
           <p className={`mt-3 max-w-lg text-sm sm:text-base ${isLight ? "text-gray-200" : "text-gray-700"}`}>
@@ -72,7 +83,7 @@ export default function Profile() {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`pb-2 whitespace-nowrap text-sm sm:text-base
+                className={`pb-2 whitespace-nowrap text-sm sm:text-base cursor-pointer
                   ${
                     activeTab === tab
                       ? "border-b-2  text-[#b3b3b3] font-bold"
@@ -90,12 +101,12 @@ export default function Profile() {
         <div className="py-6">
           {activeTab === "Blogs" && (
             <div className="flex flex-col gap-3">
-              {savedBlog.length === 0 ? (
+              {userBlogs.length === 0 ? (
                 <p className="text-center text-gray-400 text-sm">
                   No blogs published yet
                 </p>
               ) : (
-                savedBlog.map((blog) => (
+                userBlogs.map((blog) => (
                   <div
                     key={blog.id}
                     className={`p-3 sm:p-4 border rounded-lg
@@ -127,7 +138,7 @@ export default function Profile() {
             <div className="w-full max-w-md">
               <label className={`block text-[20px] font-bold mb-1 ${isLight ? "text-white" : "text-black"}`}>Bio</label>
               <textarea
-                className={`w-full p-2 border rounded text-sm sm:text-base ${isLight ? "border-gray-200": ""}`}
+                className={`w-full p-2 border rounded text-sm sm:text-base ${isLight ? "border-gray-200 text-white": "text-black"}`}
                 rows="3"
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}

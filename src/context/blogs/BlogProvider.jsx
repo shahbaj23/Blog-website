@@ -40,7 +40,7 @@ const BlogProvider = ({ children }) => {
       createdAt: new Date().toISOString()
     };
 
-    setSavedBlog((prev) => [...prev, newBlog]);
+    setSavedBlog((prev) => [newBlog, ...prev]);
     resetBlog();
 
     return newBlog.id
